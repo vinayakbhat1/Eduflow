@@ -1,0 +1,78 @@
+:root {
+  --ink: #14213d;
+  --ink-soft: #4a5673;
+  --paper: #eef1f6;
+  --card: #ffffff;
+  --line: #d5dbe7;
+  --chalk: #f2a900;
+  --danger: #c8372d;
+  --ok: #1f7a4d;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Public Sans', system-ui, sans-serif; line-height: 1.5; }
+h1, h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; margin: 0 0 .75rem; }
+h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+h2 { font-size: 1.2rem; }
+a { color: var(--ink); }
+.muted { color: var(--ink-soft); }
+.center { text-align: center; padding: 3rem; }
+.error { color: var(--danger); font-weight: 500; }
+code { background: #e3e8f2; padding: 0 .3rem; border-radius: 3px; }
+
+:focus-visible { outline: 3px solid var(--chalk); outline-offset: 2px; }
+
+.nav { display: flex; justify-content: space-between; align-items: center; padding: .9rem clamp(1rem, 4vw, 2.5rem); background: var(--ink); color: #fff; }
+.nav nav { display: flex; align-items: center; gap: .75rem; }
+.brand { font-family: 'Fraunces', Georgia, serif; font-size: 1.4rem; color: #fff; text-decoration: none; }
+.who small { opacity: .7; }
+
+.btn { display: inline-block; border: 0; border-radius: 6px; padding: .55rem 1rem; background: var(--chalk); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.btn:hover:not(:disabled) { filter: brightness(.95); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: inherit; border: 1px solid currentColor; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-lg { padding: .8rem 1.6rem; font-size: 1.05rem; }
+
+.landing { max-width: 760px; margin: 0 auto; padding: 4rem 1.25rem; }
+.landing h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+.lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 55ch; }
+.steps { display: grid; gap: 0; margin: 2rem 0; border-left: 3px solid var(--chalk); }
+.steps div { padding: .6rem 1rem; display: flex; flex-direction: column; }
+.steps span { color: var(--ink-soft); }
+
+.auth-card { max-width: 420px; margin: 3rem auto; padding: 1.75rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+form { display: grid; gap: .9rem; }
+label { display: grid; gap: .3rem; font-weight: 500; font-size: .95rem; }
+input, select, textarea { font: inherit; padding: .55rem .65rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); width: 100%; }
+
+.dash { max-width: 1200px; margin: 0 auto; padding: 1.5rem clamp(1rem, 3vw, 2rem) 3rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; }
+
+.offers, .feed { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.offer { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: .8rem; border: 1px solid var(--line); border-left: 4px solid var(--chalk); border-radius: 6px; }
+.offer p { margin: .15rem 0; }
+.offer small { color: var(--ink-soft); }
+
+.feed { max-height: 360px; overflow-y: auto; }
+.feed-item { padding: .6rem .8rem; border-left: 4px solid var(--line); background: #f8f9fc; border-radius: 4px; }
+.feed-item p { margin: 0; overflow-wrap: anywhere; }
+.feed-item time { font-size: .8rem; color: var(--ink-soft); }
+.feed-class_cancelled { border-left-color: var(--danger); }
+.feed-class_accepted { border-left-color: var(--ok); }
+.feed-class_available { border-left-color: var(--chalk); }
+
+.table-wrap { overflow-x: auto; }
+.timetable { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.timetable th, .timetable td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: left; }
+.timetable thead th { background: var(--ink); color: #fff; }
+.timetable tbody th { background: #f1f4fa; }
+
+.toasts { position: fixed; right: 1rem; bottom: 1rem; display: grid; gap: .5rem; z-index: 50; max-width: min(90vw, 360px); }
+.toast { padding: .7rem 1rem; border-radius: 6px; background: var(--ink); color: #fff; box-shadow: 0 4px 14px rgba(20, 33, 61, .25); }
+.toast-error { background: var(--danger); }
+.toast-success { background: var(--ok); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
